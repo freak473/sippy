@@ -1,0 +1,11 @@
+{
+  "name": "sippy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sippy — a Chrome water-reminder extension. Tests cover the pure hydration logic.",
+  "scripts": {
+    "test": "node --test",
+    "icons": "python3 icons/generate_icons.py"
+  }
+}

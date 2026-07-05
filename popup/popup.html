@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sippy — Water Reminder</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <!-- Permission-denied banner (hidden unless notifications are off) -->
+      <div id="permission-banner" class="banner hidden" role="alert">
+        <span>Notifications are off, so reminders won't show.</span>
+        <button id="enable-notifications" class="link-btn" type="button">
+          Enable them
+        </button>
+      </div>
+
+      <!-- ONBOARDING -->
+      <section id="view-onboarding" class="view hidden">
+        <header class="brand">
+          <span class="logo">💧</span>
+          <h1>Sippy</h1>
+        </header>
+        <p class="lede">Stay hydrated at your desk. Let's set your rhythm.</p>
+
+        <form id="onboarding-form" class="form">
+          <label class="field">
+            <span>Daily goal</span>
+            <span class="input-wrap">
+              <input id="ob-goal" type="number" min="0.25" max="8" step="0.25" value="2" />
+              <span class="suffix">L</span>
+            </span>
+          </label>
+
+          <label class="field">
+            <span>Remind me every</span>
+            <span class="input-wrap">
+              <input id="ob-interval" type="number" min="30" max="240" step="5" value="30" />
+              <span class="suffix">min</span>
+            </span>
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Active from</span>
+              <input id="ob-start" type="time" value="09:00" />
+            </label>
+            <label class="field">
+              <span>until</span>
+              <input id="ob-end" type="time" value="18:00" />
+            </label>
+          </div>
+
+          <p class="hint">
+            💬 We'll send desktop reminders during these hours. Please keep Chrome
+            notifications on so they can reach you.
+          </p>
+
+          <button type="submit" class="primary-btn">Start</button>
+        </form>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section id="view-dashboard" class="view hidden">
+        <header class="topbar">
+          <div class="brand small">
+            <span class="logo">💧</span>
+            <span class="wordmark">Sippy</span>
+          </div>
+          <button id="open-settings" class="icon-btn" type="button" aria-label="Settings">
+            ⚙️
+          </button>
+        </header>
+
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 120 120" width="150" height="150">
+            <circle class="ring-track" cx="60" cy="60" r="52" />
+            <circle
+              id="ring-progress"
+              class="ring-progress"
+              cx="60"
+              cy="60"
+              r="52"
+              transform="rotate(-90 60 60)"
+            />
+          </svg>
+          <div class="ring-center">
+            <span id="ring-value" class="ring-value">0L</span>
+            <span id="ring-goal" class="ring-goal">of 2L</span>
+          </div>
+        </div>
+
+        <p id="status-line" class="status-line hidden"></p>
+
+        <button id="quick-log" class="primary-btn" type="button">+250ml</button>
+
+        <p id="yesterday-line" class="yesterday">Yesterday: —</p>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="view-settings" class="view hidden">
+        <header class="topbar">
+          <button id="back-to-dashboard" class="icon-btn" type="button" aria-label="Back">
+            ‹
+          </button>
+          <h2 class="settings-title">Settings</h2>
+          <span class="icon-btn-spacer"></span>
+        </header>
+
+        <form id="settings-form" class="form">
+          <label class="field">
+            <span>Daily goal</span>
+            <span class="input-wrap">
+              <input id="set-goal" type="number" min="0.25" max="8" step="0.25" />
+              <span class="suffix">L</span>
+            </span>
+          </label>
+
+          <label class="field">
+            <span>Sip size</span>
+            <span class="input-wrap">
+              <input id="set-sip" type="number" min="50" max="2000" step="10" />
+              <span class="suffix">ml</span>
+            </span>
+          </label>
+
+          <label class="field">
+            <span>Reminder interval</span>
+            <span class="input-wrap">
+              <input id="set-interval" type="number" min="30" max="240" step="5" />
+              <span class="suffix">min</span>
+            </span>
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Active from</span>
+              <input id="set-start" type="time" />
+            </label>
+            <label class="field">
+              <span>until</span>
+              <input id="set-end" type="time" />
+            </label>
+          </div>
+
+          <label class="toggle-field">
+            <span>Mute reminders for today</span>
+            <input id="set-mute" type="checkbox" />
+          </label>
+
+          <p id="settings-error" class="error hidden"></p>
+          <button type="submit" class="primary-btn">Save</button>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,317 @@
+:root {
+  --bg: #f6fbff;
+  --card: #ffffff;
+  --ink: #0f2740;
+  --ink-soft: #5a6b7b;
+  --brand: #2f8fed;
+  --brand-dark: #1e6fd0;
+  --brand-soft: #d9ecfe;
+  --track: #e5eef6;
+  --good: #16a34a;
+  --warn: #b45309;
+  --danger-bg: #fff4e5;
+  --danger-ink: #9a3412;
+  --radius: 14px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  /* Center content when popup.html is opened as a full tab (onboarding). */
+  display: flex;
+  justify-content: center;
+  min-width: 320px;
+}
+
+.app {
+  width: 340px;
+  padding: 16px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ---- Banner ---- */
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--danger-bg);
+  color: var(--danger-ink);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--danger-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* ---- Brand / headers ---- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand h1 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.brand .logo {
+  font-size: 24px;
+}
+
+.brand.small .logo {
+  font-size: 18px;
+}
+
+.wordmark {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.lede {
+  color: var(--ink-soft);
+  font-size: 13px;
+  margin: 6px 0 16px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.settings-title {
+  font-size: 16px;
+  margin: 0;
+}
+
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 8px;
+  color: var(--ink);
+}
+
+.icon-btn:hover {
+  background: var(--brand-soft);
+}
+
+.icon-btn-spacer {
+  width: 32px;
+}
+
+/* ---- Forms ---- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+
+.field-row .field {
+  flex: 1;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--track);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.input-wrap input {
+  border: none;
+  outline: none;
+  padding: 10px;
+  font-size: 15px;
+  width: 100%;
+  background: transparent;
+  color: var(--ink);
+}
+
+.input-wrap .suffix {
+  padding: 0 12px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+input[type="time"] {
+  border: 1px solid var(--track);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 15px;
+  font-family: var(--font);
+  background: var(--card);
+  color: var(--ink);
+}
+
+.toggle-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--ink);
+  padding: 4px 2px;
+}
+
+.toggle-field input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--brand);
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--ink-soft);
+  background: var(--brand-soft);
+  border-radius: 10px;
+  padding: 10px;
+  margin: 2px 0;
+  line-height: 1.4;
+}
+
+.error {
+  color: var(--danger-ink);
+  font-size: 12px;
+  margin: 0;
+}
+
+/* ---- Buttons ---- */
+.primary-btn {
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.primary-btn:hover {
+  background: var(--brand-dark);
+}
+
+.primary-btn:active {
+  transform: translateY(1px);
+}
+
+/* ---- Progress ring ---- */
+.ring-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 8px 0 4px;
+}
+
+.ring {
+  display: block;
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--track);
+  stroke-width: 12;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease;
+}
+
+.ring-progress.complete {
+  stroke: var(--good);
+}
+
+.ring-center {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.ring-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ring-goal {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.status-line {
+  text-align: center;
+  font-size: 12px;
+  color: var(--warn);
+  margin: 4px 0;
+}
+
+.status-line.good {
+  color: var(--good);
+}
+
+#quick-log {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.yesterday {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin: 14px 0 0;
+}

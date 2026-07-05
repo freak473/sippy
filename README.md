@@ -12,8 +12,8 @@ network calls.
   default 2L). Reach your goal and reminders stop for the day with a 🎉.
 - **Quick-log** — a `+250ml` button in the popup for drinks outside a reminder.
 - **Morning summary** — once a day: "Yesterday: 1.75L of 2L (7 glasses)."
-- **Settings** — daily goal, sip size, interval (min 30), active hours, and
-  "mute for today".
+- **Settings** — daily goal, sip size, reminder interval (1–240 min), active
+  hours, and "mute for today".
 - **Private by design** — only 30 days of daily totals are kept locally, then pruned.
 
 ## Install (load unpacked)

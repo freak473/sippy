@@ -70,7 +70,7 @@ side effects. The popup never creates notifications; it only reads/writes storag
 
 ### Popup
 - Progress ring (SVG) today vs goal; quick-log (+sip); yesterday line; settings
-  (goal, interval≥30, active hours, sip size, mute-for-today); onboarding on first
+  (goal, interval 1–240min, active hours, sip size, mute-for-today); onboarding on first
   run; permission-denied banner via `chrome.notifications.getPermissionLevel`.
 
 ### Morning summary

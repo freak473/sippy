@@ -132,7 +132,7 @@ test("sanitizeSettings clamps numbers and rejects bad times", () => {
     {
       dailyGoalMl: 999999,
       sipSizeMl: 1,
-      intervalMin: 5, // below 30 minimum
+      intervalMin: 5, // any interval >= 1 minute is allowed
       activeStart: "nope",
       activeEnd: "18:00",
       onboarded: true,
@@ -141,10 +141,17 @@ test("sanitizeSettings clamps numbers and rejects bad times", () => {
   );
   assert.equal(s.dailyGoalMl, 8000); // clamped to max
   assert.equal(s.sipSizeMl, 50); // clamped to min
-  assert.equal(s.intervalMin, 30); // clamped to minimum interval
+  assert.equal(s.intervalMin, 5); // kept as-is
   assert.equal(s.activeStart, DEFAULT_SETTINGS.activeStart); // fell back
   assert.equal(s.activeEnd, "18:00");
   assert.equal(s.onboarded, true);
+});
+
+test("sanitizeSettings floors the interval at 1 minute", () => {
+  const s = sanitizeSettings({ intervalMin: 0 }, DEFAULT_SETTINGS);
+  assert.equal(s.intervalMin, 1);
+  const neg = sanitizeSettings({ intervalMin: -10 }, DEFAULT_SETTINGS);
+  assert.equal(neg.intervalMin, 1);
 });
 
 test("sanitizeSettings falls back cleanly on non-object input", () => {

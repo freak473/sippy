@@ -7,12 +7,17 @@ import assert from "node:assert/strict";
 
 import { makeChrome, settle } from "./mock-chrome.js";
 import { BTN, NOTIF } from "../lib/constants.js";
-import { dateKey } from "../lib/hydration.js";
+import { dateKey, previousDayKey } from "../lib/hydration.js";
 
 const at = (y, mo, d, h = 0, mi = 0) => new Date(y, mo - 1, d, h, mi, 0, 0);
-const NOW = at(2026, 7, 5, 10, 0); // Sunday 10:00 local — inside default active hours
+// The notification/onChanged handlers in background.js use the REAL clock, so
+// the reference date must be the actual today (at 10:00, inside default active
+// hours) — a hardcoded date would break the day after it was written.
+// (Known limitation: a run straddling midnight can flake.)
+const REF = new Date();
+const NOW = at(REF.getFullYear(), REF.getMonth() + 1, REF.getDate(), 10, 0);
 const TODAY = dateKey(NOW);
-const YESTERDAY = "2026-07-04";
+const YESTERDAY = previousDayKey(TODAY);
 
 let mock;
 let bg;
@@ -101,6 +106,35 @@ test("Logged button records exactly one sip even on double-click", async () => {
   await settle();
   assert.equal(await storage.getTodayTotal(NOW), 250);
   assert.ok(mock.cleared.includes(id));
+});
+
+test("clicking the reminder notification body logs one sip, deduped", async () => {
+  await onboard();
+  const handler = mock.captured.onClicked[0];
+  const id = "reminder-999";
+  handler(id);
+  handler(id); // rapid second click on the same notification
+  await settle();
+  assert.equal(await storage.getTodayTotal(NOW), 250);
+  assert.ok(mock.cleared.includes(id));
+});
+
+test("clicking the goal or summary notification body records nothing", async () => {
+  await onboard();
+  const handler = mock.captured.onClicked[0];
+  handler(NOTIF.GOAL);
+  handler(NOTIF.SUMMARY);
+  await settle();
+  assert.equal(await storage.getTodayTotal(NOW), 0);
+});
+
+test("body click and button click on the same notification count once", async () => {
+  await onboard();
+  const id = "reminder-1000";
+  mock.captured.onClicked[0](id);
+  mock.captured.onButtonClicked[0](id, BTN.LOG);
+  await settle();
+  assert.equal(await storage.getTodayTotal(NOW), 250);
 });
 
 test("Skip button records nothing", async () => {

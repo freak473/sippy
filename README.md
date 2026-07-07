@@ -7,7 +7,8 @@ network calls.
 ## Features
 
 - **Reminder loop** — a notification every _N_ minutes (default 30) during your
-  active hours (default 09:00–18:00), with **Logged 250ml ✓** and **Skip** buttons.
+  active hours (default 09:00–18:00). **Click it** (or the **Logged 250ml ✓**
+  button) to log a sip; **Skip** or ignore it to log nothing.
 - **Goal tracking** — a progress ring in the popup (today vs. your daily goal,
   default 2L). Reach your goal and reminders stop for the day with a 🎉.
 - **Quick-log** — a `+250ml` button in the popup for drinks outside a reminder.

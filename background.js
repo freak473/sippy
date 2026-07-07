@@ -50,7 +50,7 @@ function fireReminder(settings) {
     type: "basic",
     iconUrl: ICON,
     title: "Time for a sip 💧",
-    message: `Log ${settings.sipSizeMl}ml toward your ${litersLabel(
+    message: `Click to log ${settings.sipSizeMl}ml toward your ${litersLabel(
       settings.dailyGoalMl
     )} goal.`,
     buttons: [{ title: `Logged ${settings.sipSizeMl}ml ✓` }, { title: "Skip" }],
@@ -184,26 +184,33 @@ chrome.storage.onChanged.addListener((changes, area) => {
   }
 });
 
-// Same-session dedupe for rapid double-clicks on one notification. The worker is
-// single-threaded and events are queued, so a synchronous check before any await
-// reliably counts a "Logged" click once. Clearing the notification prevents any
-// further clicks.
-const handledButtonClicks = new Set();
+// Same-session dedupe for rapid repeat clicks (body or button) on one
+// notification. The worker is single-threaded and events are queued, so a
+// synchronous check before any await reliably counts each notification once.
+// Clearing the notification prevents any further clicks.
+const handledClicks = new Set();
+
+/** Log one sip for a reminder notification, at most once per notification. */
+function logSipOnce(notifId) {
+  if (handledClicks.has(notifId)) return;
+  handledClicks.add(notifId);
+  getSettings().then((settings) => recordSip(settings.sipSizeMl));
+}
 
 chrome.notifications.onButtonClicked.addListener((notifId, buttonIndex) => {
   if (!notifId.startsWith(NOTIF.REMINDER_PREFIX)) return;
-  if (handledButtonClicks.has(notifId)) {
-    chrome.notifications.clear(notifId);
-    return;
-  }
-  handledButtonClicks.add(notifId);
   chrome.notifications.clear(notifId);
   if (buttonIndex === BTN.LOG) {
-    getSettings().then((settings) => recordSip(settings.sipSizeMl));
+    logSipOnce(notifId);
   }
 });
 
-// Clicking the notification body opens the popup dashboard (best effort).
+// Clicking the reminder body logs a sip too — same one-click intent as the
+// "Logged" button, and macOS tucks buttons behind a hover. Other notification
+// bodies (goal, summary) just dismiss.
 chrome.notifications.onClicked.addListener((notifId) => {
   chrome.notifications.clear(notifId);
+  if (notifId.startsWith(NOTIF.REMINDER_PREFIX)) {
+    logSipOnce(notifId);
+  }
 });

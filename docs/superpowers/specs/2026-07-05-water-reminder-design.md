@@ -59,7 +59,9 @@ side effects. The popup never creates notifications; it only reads/writes storag
 - On each tick: run morning-summary check, then fire a reminder **only if**
   onboarded AND within active hours AND not muted today AND goal not reached today.
 - Notification: title "Time for a sip 💧", buttons `[Logged {sip}ml ✓, Skip]`.
-- **Logged** → `recordSip(sipSizeMl)`. **Skip / ignore** → nothing.
+- **Logged** or a **click on the notification body** → `recordSip(sipSizeMl)`,
+  deduped per notification (2026-07-06 change: body-click logs, since macOS
+  hides action buttons behind a hover). **Skip / ignore** → nothing.
 
 ### Goal reached
 - Detected centrally: `storage.onChanged` on `log` recomputes today's total. When
